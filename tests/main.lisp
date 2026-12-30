@@ -89,6 +89,13 @@
   (with-text (buffer "update|")
     (ok (null (lem-templates::key-before-point)))))
 
+(deftest choosing-from-the-list
+  ;; with a language: the prompt is another buffer and has only the templates for every file
+  (with-text (buffer "|")
+    (lem:change-buffer-mode buffer 'lem-python-mode:python-mode)
+    (typing 'template-insert "c" "l" "a" "s" "s" "Return" "Return")
+    (ok (search "class Name" (content buffer)))))
+
 (deftest all-the-files-are-good
   (ok (< 20 (loop :for folder :in (uiop:subdirectories lem-templates::*here*)
                   :sum (loop :for file :in (lem-templates::files-in folder)

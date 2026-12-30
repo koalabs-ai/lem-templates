@@ -58,6 +58,3 @@
         (dolist (template (read-folder (merge-pathnames (concatenate 'string folder "/") directory) folder))
           (pushnew template found :key #'template-key :test #'string=))))
     (sort found #'string< :key #'template-key)))
-
-(defun find-template (key &optional (buffer (current-buffer)))
-  (find key (templates buffer) :key #'template-key :test #'string=))

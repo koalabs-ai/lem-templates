@@ -56,9 +56,10 @@
                                   :detail (if (string= (template-name template) (template-key template))
                                               (first-line (template-body template))
                                               (template-name template)))))
-                :test-function #'find-template
+                ;; the prompt is another buffer, with templates of its own: ask the list of this one
+                :test-function (lambda (key) (find key templates :key #'template-key :test #'string=))
                 :history-symbol 'lem-templates)))
-      (find-template key))))
+      (find key templates :key #'template-key :test #'string=))))
 
 (define-command template-insert () ()
   "Choose a template from a list.  The selected text goes where it says {{selection}}."
