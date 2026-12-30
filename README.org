@@ -2,6 +2,8 @@
 
 Type a short word, press Tab, and it becomes a whole piece of text with places to fill in. It reads the files of yasnippet.
 
+[[file:demo/templates.gif]]
+
 Works with Lem 2.3.0 and with the development version.
 
 * Install
