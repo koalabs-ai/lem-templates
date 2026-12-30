@@ -1,0 +1,7 @@
+# name: Catch an error
+# key: try
+# --
+try:
+    ${1:pass}
+except ${2:Exception} as error:
+    $0

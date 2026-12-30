@@ -1,0 +1,6 @@
+# name: Loop
+# key: for
+# --
+for ${1:item} in ${2:list}; do
+  $0
+done

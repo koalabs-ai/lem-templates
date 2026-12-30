@@ -1,0 +1,6 @@
+# name: Lem command
+# key: defcmd
+# --
+(define-command ${1:name} () ()
+  "${2:What it does.}"
+  $0)

@@ -1,0 +1,6 @@
+# name: Table
+# key: <t
+# --
+| ${1:Column} | ${2:Column} |
+|-+-|
+| $0 | |

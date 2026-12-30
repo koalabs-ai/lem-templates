@@ -1,0 +1,7 @@
+# name: Head of a document
+# key: title
+# --
+#+TITLE: ${1:{{name}}}
+#+DATE: {{date}}
+
+* $0

@@ -1,0 +1,6 @@
+# name: Function
+# key: def
+# --
+def ${1:name}(${2:arguments}):
+    """${3:What it does.}"""
+    $0

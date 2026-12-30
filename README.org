@@ -1,0 +1,47 @@
+#+TITLE: lem-templates
+
+Type a short word, press Tab, and it becomes a whole piece of text with places to fill in. It reads the files of yasnippet.
+
+Works with Lem 2.3.0 and with the development version.
+
+* Install
+
+Clone it and load it from =init.lisp=:
+
+#+begin_src lisp
+(asdf:load-asd #p"/path/to/lem-templates/lem-templates.asd")
+(asdf:load-system "lem-templates")
+
+(lem-templates:templates-mode t)
+(define-key *global-keymap* "M-+" 'lem-templates:template-insert)
+#+end_src
+
+* Use
+
+- =def= and Tab in a Python file writes a function. Tab goes to the next place, Shift-Tab to the one before. The first letter replaces the suggestion.
+- =M-x template-insert= shows the list. With text selected, it goes where the template says ={{selection}}=.
+- =M-x template-new= makes a template with the selected text. =M-x template-edit= opens one.
+
+Your templates are files in =templates/<mode>/= next to =init.lisp=; the folder =all= is for every file:
+
+#+begin_example
+# name: Function
+# key: def
+# --
+def ${1:name}(${2:arguments}):
+    $0
+#+end_example
+
+=$1= again copies what was written in the first place, =$0= is the end. ={{date}}=, ={{time}}=, ={{file}}=, ={{name}}=, ={{user}}= and ={{uuid}}= are filled in. Emacs Lisp inside a yasnippet file is not run.
+
+* Tests
+
+=scripts/test.lisp= runs them with the libraries of a Lem source folder:
+
+#+begin_src sh
+sbcl --non-interactive --load /path/to/lem/.qlot/setup.lisp --load scripts/test.lisp
+#+end_src
+
+* License
+
+MIT

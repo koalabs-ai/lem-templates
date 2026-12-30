@@ -1,0 +1,6 @@
+# name: Check an error
+# key: err
+# --
+if err != nil {
+	return ${1:err}
+}$0

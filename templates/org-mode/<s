@@ -1,0 +1,6 @@
+# name: Source code
+# key: <s
+# --
+#+begin_src ${1:bash}
+$0
+#+end_src

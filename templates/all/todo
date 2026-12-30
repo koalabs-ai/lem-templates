@@ -1,0 +1,4 @@
+# name: Task with date
+# key: todo
+# --
+TODO({{user}}) {{date}}: $0

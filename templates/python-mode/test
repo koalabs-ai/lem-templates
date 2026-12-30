@@ -1,0 +1,6 @@
+# name: Test
+# key: test
+# --
+def test_${1:what}():
+    ${2:result} = ${3:call}()
+    assert $2 == $0

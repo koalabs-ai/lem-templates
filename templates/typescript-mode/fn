@@ -1,0 +1,6 @@
+# name: Function
+# key: fn
+# --
+export function ${1:name}(${2:args}): ${3:void} {
+  $0
+}

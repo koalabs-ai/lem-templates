@@ -1,0 +1,4 @@
+# name: Print
+# key: log
+# --
+console.log("${1:value}", $1)$0
